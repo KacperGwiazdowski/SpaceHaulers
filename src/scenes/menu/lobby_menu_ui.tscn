@@ -1,0 +1,46 @@
+[gd_scene load_steps=2 format=3 uid="uid://ci7tutp6i35uw"]
+
+[ext_resource type="Script" uid="uid://cytjmj31m7iif" path="res://src/scripts/lobby_menu_ui.gd" id="1_84w77"]
+
+[node name="LobbyMenuUi" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_84w77")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 518.0
+offset_bottom = 562.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="NameLineEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+placeholder_text = "Your name..."
+
+[node name="ColorPickerButton" type="ColorPickerButton" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Player Color"
+
+[node name="PlayersVBoxContainer" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="NavigationHBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Return" type="Button" parent="VBoxContainer/NavigationHBoxContainer"]
+layout_mode = 2
+text = "BACK TO MAIN MENU"
+
+[node name="StartGame" type="Button" parent="VBoxContainer/NavigationHBoxContainer"]
+layout_mode = 2
+text = "START GAME"
+
+[connection signal="text_changed" from="VBoxContainer/HBoxContainer/NameLineEdit" to="." method="_on_name_line_edit_text_changed"]
+[connection signal="pressed" from="VBoxContainer/NavigationHBoxContainer/Return" to="." method="_on_return_pressed"]
+[connection signal="pressed" from="VBoxContainer/NavigationHBoxContainer/StartGame" to="." method="_on_start_game_pressed"]

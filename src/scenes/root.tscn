@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://d113afqkocxyf"]
+
+[ext_resource type="PackedScene" uid="uid://cyp7rjpso6exj" path="res://src/scenes/menu_manager.tscn" id="1_cu3ee"]
+[ext_resource type="PackedScene" uid="uid://bexpaob3qdc46" path="res://src/scenes/game_manager.tscn" id="2_uqkm6"]
+
+[node name="Root" type="Node2D"]
+
+[node name="MenuManager" parent="." instance=ExtResource("1_cu3ee")]
+
+[node name="GameManager" parent="." instance=ExtResource("2_uqkm6")]

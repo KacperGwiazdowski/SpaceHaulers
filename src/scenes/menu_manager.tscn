@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://cyp7rjpso6exj"]
+
+[ext_resource type="Script" uid="uid://dipf1hrflwsts" path="res://src/scripts/menu_manager.gd" id="1_3f2d0"]
+[ext_resource type="PackedScene" uid="uid://cu1k7wcbi75qy" path="res://src/scenes/menu/main_menu_ui.tscn" id="2_w0pxy"]
+[ext_resource type="PackedScene" uid="uid://ci7tutp6i35uw" path="res://src/scenes/menu/lobby_menu_ui.tscn" id="3_5hnct"]
+[ext_resource type="PackedScene" uid="uid://b1qkeobt5pbf1" path="res://src/scenes/menu/client_menu_ui.tscn" id="4_w6hy0"]
+[ext_resource type="PackedScene" uid="uid://noi61mgsyhdg" path="res://src/scenes/menu/settings_menu_ui.tscn" id="5_w0pxy"]
+
+[node name="MenuManager" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_3f2d0")
+
+[node name="MainMenuUI" parent="." instance=ExtResource("2_w0pxy")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 577.0
+offset_top = 316.0
+offset_right = 577.0
+offset_bottom = 316.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="LobbyMenuUi" parent="." instance=ExtResource("3_5hnct")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="ClientMenuUi" parent="." instance=ExtResource("4_w6hy0")]
+layout_mode = 1
+
+[node name="SettingsMenuUi" parent="." instance=ExtResource("5_w0pxy")]
+layout_mode = 1
+offset_left = 2.0
+offset_top = 4.0
+offset_right = 2.0
+offset_bottom = 4.0

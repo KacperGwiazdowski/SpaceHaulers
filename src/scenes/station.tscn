@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqvtsu42dgg4b"]
+
+[ext_resource type="Texture2D" uid="uid://btw2b6eyida85" path="res://sprites/station.png" id="1_6m8sj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yde1d"]
+radius = 370.29987
+
+[node name="Station" type="RigidBody2D"]
+gravity_scale = 0.0
+freeze = true
+
+[node name="Station" type="Sprite2D" parent="."]
+position = Vector2(-1, -1)
+texture = ExtResource("1_6m8sj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_yde1d")

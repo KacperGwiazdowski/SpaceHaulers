@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://6cs24n0cmeb7"]
+
+[ext_resource type="PackedScene" uid="uid://cqvtsu42dgg4b" path="res://src/scenes/station.tscn" id="1_edtax"]
+[ext_resource type="Script" uid="uid://c44vvynrck7lb" path="res://src/scripts/map.gd" id="1_kyhn7"]
+[ext_resource type="Script" uid="uid://cxsm82vce358x" path="res://src/scripts/player_spawner.gd" id="2_udcsr"]
+[ext_resource type="PackedScene" uid="uid://dyg44fhabky65" path="res://src/scenes/player.tscn" id="3_b4rpm"]
+
+[node name="Map" type="Node2D"]
+script = ExtResource("1_kyhn7")
+
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://dyg44fhabky65")
+spawn_path = NodePath("../PlayerSpawnPoint")
+script = ExtResource("2_udcsr")
+network_player = ExtResource("3_b4rpm")
+
+[node name="PlayerSpawnPoint" type="Node2D" parent="."]
+position = Vector2(500, 0)
+
+[node name="Station" parent="." instance=ExtResource("1_edtax")]
