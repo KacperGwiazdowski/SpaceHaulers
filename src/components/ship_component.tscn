@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://cm1hd3w0tos4h"]
+
+[ext_resource type="Texture2D" uid="uid://d27tbtbxip0qm" path="res://sprites/fighter.png" id="1_1yh1d"]
+[ext_resource type="PackedScene" uid="uid://u3a7n15kxkjb" path="res://src/components/hitbox_component.tscn" id="2_rpo6l"]
+[ext_resource type="PackedScene" uid="uid://dukdmw7dhii3o" path="res://src/components/health_component.tscn" id="3_2tcbw"]
+
+[node name="ShipComponent" type="RigidBody2D"]
+
+[node name="Fighter" type="Sprite2D" parent="."]
+texture = ExtResource("1_1yh1d")
+
+[node name="CollisionHitbox" type="CollisionShape2D" parent="."]
+
+[node name="HitboxComponent" parent="." instance=ExtResource("2_rpo6l")]
+
+[node name="HealthComponent" parent="." instance=ExtResource("3_2tcbw")]

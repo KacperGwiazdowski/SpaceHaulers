@@ -1,9 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://cqvtsu42dgg4b"]
+[gd_scene load_steps=5 format=3 uid="uid://cqvtsu42dgg4b"]
 
 [ext_resource type="Texture2D" uid="uid://btw2b6eyida85" path="res://sprites/station.png" id="1_6m8sj"]
+[ext_resource type="PackedScene" uid="uid://u3a7n15kxkjb" path="res://src/components/hitbox_component.tscn" id="2_yde1d"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yde1d"]
 radius = 370.29987
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vcg6h"]
+radius = 390.01154
 
 [node name="Station" type="RigidBody2D"]
 gravity_scale = 0.0
@@ -15,3 +19,8 @@ texture = ExtResource("1_6m8sj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_yde1d")
+
+[node name="HitboxComponent" parent="." instance=ExtResource("2_yde1d")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent"]
+shape = SubResource("CircleShape2D_vcg6h")

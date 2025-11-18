@@ -9,7 +9,7 @@ func spawn_players() -> void:
 func spawn_player(id: int) -> void:
 	if !multiplayer.is_server(): return
 	# server code
-	var player: RigidBody2D = network_player.instantiate() as RigidBody2D
+	var player: Node2D = network_player.instantiate() as Node2D
 	player.name = str(id)
 	
 	get_node(spawn_path).call_deferred("add_child", player)

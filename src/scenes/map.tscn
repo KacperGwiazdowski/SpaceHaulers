@@ -1,9 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://6cs24n0cmeb7"]
+[gd_scene load_steps=6 format=3 uid="uid://6cs24n0cmeb7"]
 
 [ext_resource type="PackedScene" uid="uid://cqvtsu42dgg4b" path="res://src/scenes/station.tscn" id="1_edtax"]
 [ext_resource type="Script" uid="uid://c44vvynrck7lb" path="res://src/scripts/map.gd" id="1_kyhn7"]
 [ext_resource type="Script" uid="uid://cxsm82vce358x" path="res://src/scripts/player_spawner.gd" id="2_udcsr"]
 [ext_resource type="PackedScene" uid="uid://dyg44fhabky65" path="res://src/scenes/player.tscn" id="3_b4rpm"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_udcsr"]
 
 [node name="Map" type="Node2D"]
 script = ExtResource("1_kyhn7")
@@ -18,3 +20,24 @@ network_player = ExtResource("3_b4rpm")
 position = Vector2(500, 0)
 
 [node name="Station" parent="." instance=ExtResource("1_edtax")]
+
+[node name="WorldBoundary" type="StaticBody2D" parent="."]
+
+[node name="BottomBoundary" type="CollisionShape2D" parent="WorldBoundary"]
+position = Vector2(0, 1000)
+shape = SubResource("WorldBoundaryShape2D_udcsr")
+
+[node name="TopBoundary" type="CollisionShape2D" parent="WorldBoundary"]
+position = Vector2(0, -1000)
+rotation = 3.1415927
+shape = SubResource("WorldBoundaryShape2D_udcsr")
+
+[node name="RightBoundary" type="CollisionShape2D" parent="WorldBoundary"]
+position = Vector2(1000, 0)
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_udcsr")
+
+[node name="LeftBoundary" type="CollisionShape2D" parent="WorldBoundary"]
+position = Vector2(-1000, 0)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_udcsr")

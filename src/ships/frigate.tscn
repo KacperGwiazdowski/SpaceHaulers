@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3 uid="uid://bwo67qlayyjxf"]
+
+[ext_resource type="Script" uid="uid://b6x8tmrgsh7l4" path="res://src/ships/scripts/Ship.gd" id="1_2socc"]
+[ext_resource type="Texture2D" uid="uid://d21kvmwp4nlbk" path="res://sprites/frigate.png" id="1_uj883"]
+[ext_resource type="PackedScene" uid="uid://dukdmw7dhii3o" path="res://src/components/health_component.tscn" id="2_2socc"]
+[ext_resource type="PackedScene" uid="uid://u3a7n15kxkjb" path="res://src/components/hitbox_component.tscn" id="3_obyt8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nhnig"]
+radius = 478.5405
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w8cxb"]
+radius = 520.0779
+
+[node name="Frigate" type="RigidBody2D"]
+gravity_scale = 0.0
+script = ExtResource("1_2socc")
+
+[node name="Frigate" type="Sprite2D" parent="."]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_uj883")
+
+[node name="CollisionHitbox" type="CollisionShape2D" parent="."]
+scale = Vector2(0.25, 0.25)
+shape = SubResource("CircleShape2D_nhnig")
+
+[node name="HealthComponent" parent="." instance=ExtResource("2_2socc")]
+
+[node name="HitboxComponent" parent="." node_paths=PackedStringArray("health_component") instance=ExtResource("3_obyt8")]
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent"]
+scale = Vector2(0.25, 0.25)
+shape = SubResource("CircleShape2D_w8cxb")

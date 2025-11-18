@@ -1,58 +1,51 @@
-extends RigidBody2D
-
-const THRUST_FORCE = 400
-const ROTATION_SPEED = 3
-
-@onready var playerNameLabel = $PlayerNameLabel
+extends Node2D
 
 @onready var camera = $Camera2D
+@onready var ship_slot = $ShipSlot
+var player_ship: Ship
 
-var sync_position: Vector2
-var sync_rotation: float
+
+# TODO: this should probably be in a different place
+var ship_types : Dictionary[String, PackedScene] = {
+	"fighter": load("res://src/ships/fighter.tscn"),
+	"frigate": load("res://src/ships/frigate.tscn")
+}
 
 func _ready() -> void:
-	playerNameLabel.text = GameStateManager.players[name.to_int()]
-	
-	sync_position = global_position
-	sync_rotation = rotation
+	spawn_ship("fighter")
 	
 	if multiplayer.get_unique_id() == get_multiplayer_authority():
 		camera.enabled = true
 	else:
 		camera.enabled = false
 
-
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
 
-func _physics_process(delta: float) -> void:
-	# only player can move its ship
-	if !is_multiplayer_authority(): 
-		global_position = global_position.lerp(sync_position, 0.1)
-		rotation = 	lerp_angle(rotation, sync_rotation, 0.1)
-		return
 	
-	# movement	
-	angular_velocity = get_new_angular_velocity()
-	apply_central_force(get_thrust_vector())
+func spawn_ship(ship_type: String):
 	
-	rpc("sync_player_position", global_position, rotation)
+	var ship := ship_types[ship_type].instantiate()
+	
+	ship.set_multiplayer_authority(name.to_int())
+	
+	player_ship = ship
+	
+	ship_slot.call_deferred("add_child", ship)
+	
+	camera.reparent(player_ship)
+	camera.global_position = player_ship.position
+	
+	#bind ship destruction
+	player_ship.ship_destroyed.connect(on_ship_destored)
+	
 
-func get_thrust_vector() -> Vector2:
-	var thrust_vector = Vector2.ZERO
-	if Input.is_action_pressed("thrust"):
-		thrust_vector = -transform.y * THRUST_FORCE
-	return thrust_vector
 
-func get_new_angular_velocity() -> float:
-	var local_angular_velocity = 0.0
-	if Input.is_action_pressed("turn_left"):
-		local_angular_velocity = -ROTATION_SPEED
-	elif Input.is_action_pressed("turn_right"):
-		local_angular_velocity = ROTATION_SPEED
-	return local_angular_velocity
-
-@rpc("any_peer", "call_local")
-func sync_player_position(position: Vector2, rotation: float) -> void:
-	sync_position = position
-	sync_rotation = rotation
+func on_ship_destored() -> void:
+	print(name + "player is dead")
+	camera.reparent(ship_slot)
+	player_ship.queue_free()
+	
+	spawn_ship("frigate")
+	
+	
